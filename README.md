@@ -16,8 +16,9 @@ python3 -m http.server
 
 ## Deploy it
 
-- **GitHub Pages:** push to GitHub, then in the repository settings choose Pages and deploy from the `main` branch, root folder.
-- **Netlify:** use the folder as it is, with no build command.
+The site is served at [nohere.link](https://nohere.link/) by GitHub Pages, from the root folder of the `main` branch. Pushing to `main` deploys it.
+
+The `CNAME` file sets the custom domain, so keep it in the root folder.
 
 ## Contribute
 
