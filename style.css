@@ -1,0 +1,176 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("fonts/schibsted-grotesk.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* Colours. If you change one, re-check its contrast in both themes.
+   The purples share one hue in OKLCH, a perceptually uniform colour space. The number is
+   the lightness, and the five darkest are 8 points apart, so each step looks the same size.
+   Accents are from Purple Fro by DECODE: https://www.behance.net/gallery/244431961/PURPLE-FRO-TELEGRAM-MOBILE-APP */
+:root {
+  color-scheme: light dark;
+  --purple-97: oklch(97% 0.014 296);
+  --purple-93: oklch(93% 0.03 296);
+  --purple-76: oklch(76% 0.13 296);
+  --purple-52: oklch(52% 0.18 296);
+  --purple-44: oklch(44% 0.17 296);
+  --purple-36: oklch(36% 0.14 296);
+  --purple-28: oklch(28% 0.11 296);
+  --purple-20: oklch(20% 0.08 296);
+
+  --green: #c8ff7f;
+  --gold: #ffe66b;
+  --blue: #85caff;
+  --pink: #ff84f1;
+  --coral: #ff895e;
+
+  --page: var(--purple-97);
+  --ink: var(--purple-20);
+  --hero: var(--purple-36);
+  --night: var(--purple-20);
+  --clear: var(--green);
+  --clear-ink: var(--purple-20);
+  --clear-title: var(--purple-20);
+  --chat: #fff;
+  --bubble: var(--purple-93);
+  --mine: var(--purple-44);
+  --mine-ink: #fff;
+  --rule: var(--purple-52);
+  --line: var(--purple-20);
+  --paper: #fff;
+  --ground: #fff;
+  --trail: var(--purple-76);
+  --marker: var(--pink); /* only for the “here” markers, nothing else in the drawings */
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: var(--purple-20);
+    --ink: var(--purple-97);
+    --night: var(--purple-28);
+    --clear: var(--purple-28);
+    --clear-ink: var(--purple-97);
+    --clear-title: var(--green);
+    --chat: var(--purple-20);
+    --bubble: var(--purple-36);
+    --mine: var(--purple-76);
+    --mine-ink: var(--purple-20);
+    --rule: var(--purple-76);
+    --ground: var(--purple-76);
+    --trail: var(--purple-52);
+  }
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  /* Slightly heavier than regular, because dark text on a pale page looks thin at 400. */
+  font: 450 clamp(1.125rem, 1.05rem + .35vw, 1.25rem)/1.6 "Schibsted Grotesk", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 { line-height: 1.1; text-wrap: balance; margin: 0 0 1rem; }
+h1 { font-size: clamp(4rem, 2rem + 10vw, 9rem); font-weight: 900; line-height: .9; letter-spacing: -.04em; }
+h2 { font-size: clamp(1.9rem, 1.4rem + 2vw, 3rem); font-weight: 800; letter-spacing: -.02em; }
+h3 { font-size: 1.5rem; margin-top: 3rem; }
+p, ul, ol { max-width: 38rem; margin: 0 0 1rem; }
+li + li { margin-top: .5rem; }
+figure { margin: 0; }
+[role="list"] { list-style: none; padding: 0; }
+
+a { color: inherit; text-decoration-thickness: .1em; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: .2em; }
+a:focus-visible { outline: .2rem solid currentColor; outline-offset: .25rem; border-radius: .1rem; }
+
+/* Layout */
+section, footer { padding: clamp(3rem, 8vw, 6rem) 0; }
+.wrap { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.split { display: grid; gap: 2.5rem; align-items: center; }
+.split > * { min-width: 0; }
+.top { align-items: start; }
+@media (min-width: 52rem) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+.hero { background: var(--hero); color: #fff; }
+.hero h1 { color: var(--green); }
+.clear { background: var(--clear); color: var(--clear-ink); }
+.clear h2 { color: var(--clear-title); }
+.night { background: var(--night); color: #fff; }
+.tagline { font-size: clamp(1.4rem, 1.2rem + 1vw, 1.9rem); font-weight: 700; line-height: 1.25; text-wrap: balance; }
+footer li + li { margin-top: 1rem; }
+
+/* Chat */
+.chat {
+  font-size: 1.125rem;
+  background: var(--chat);
+  color: var(--ink);
+  border: .15rem solid var(--rule);
+  border-radius: 1.5rem;
+  padding: 1.25rem;
+}
+p + .chat { margin-top: 2rem; }
+.chat figcaption { font-weight: 700; padding-bottom: .75rem; margin-bottom: 1rem; border-bottom: 1px solid var(--rule); }
+.chat ol { margin: 0; max-width: none; }
+.chat li { display: flex; align-items: flex-end; gap: .6rem; }
+.chat li + li { margin-top: .75rem; }
+.chat li p {
+  margin: 0;
+  max-width: 85%;
+  padding: .5rem 1rem .6rem;
+  line-height: 1.4;
+  background: var(--bubble);
+  border: 1px solid transparent; /* becomes visible in forced-colours mode */
+  border-radius: 1.2rem 1.2rem 1.2rem .25rem;
+}
+.chat b { display: block; font-size: .875rem; }
+.chat .me { justify-content: flex-end; }
+.chat .me p { background: var(--mine); color: var(--mine-ink); border-radius: 1.2rem 1.2rem .25rem; }
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--purple-20);
+  font-weight: 700;
+}
+.a2 { background: var(--blue); }
+.a3 { background: var(--green); }
+.a4 { background: var(--coral); }
+.a5 { background: var(--purple-76); }
+
+/* Illustrations. Never invert these in dark mode: it distorts the faces. They get a panel instead. */
+.art { display: block; width: 100%; height: auto; }
+@media (prefers-color-scheme: dark) {
+  .art { background: var(--ground); border-radius: 1rem; }
+  .scene { padding: 1.25rem; }
+}
+
+/* "Links on this page" panel */
+.people { padding-left: 1.25rem; }
+.people li + li { margin-top: 1rem; }
+.linklist { border: .15rem solid var(--ink); padding: 1.25rem; }
+.linklist figcaption { font-weight: 700; margin-bottom: .75rem; }
+.linklist ul { margin: 0; max-width: none; }
+.linklist li { margin: 0; padding: .6rem 0; border-top: 1px solid var(--rule); font-size: 1.35rem; }
+
+/* Before and after */
+.fixes { max-width: none; margin-top: 2rem; }
+.fixes li { display: grid; gap: 1rem 4rem; padding: 1.5rem 0; margin: 0; border-top: .15rem solid var(--ink); }
+.fixes p { margin: 0; line-height: 1.45; }
+.fixes b { display: block; width: fit-content; margin-bottom: .4rem; font-size: 1rem; }
+/* "Clear" looks highlighted. The negative margin keeps its text lined up with the example. */
+.fixes p + p b { margin-left: -.35rem; padding: 0 .35rem; background: var(--green); color: var(--purple-20); }
+@media (min-width: 52rem) { .fixes li { grid-template-columns: 1fr 1fr; } }
+.eg { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .2em; font-weight: 700; }
+
+/* Text for screen readers only */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
