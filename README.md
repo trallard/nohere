@@ -41,11 +41,11 @@ The site should practise what it preaches, so before merging a change:
 ## Deploy it 🚀
 
 GitHub Pages serves the site from the root folder of the `main` branch, so pushing to `main` deploys it.
-Ω
+
 The `CNAME` file sets the custom domain. Keep it in the root folder.
 
 ## Credits 🎨
-ΩΩ
+
 - **Inspiration:** [no hello](https://nohello.net/en/), the site about not saying just “hello” in chat.
 - **Colours:** [Purple Fro by DECODE](https://www.behance.net/gallery/244431961/PURPLE-FRO-TELEGRAM-MOBILE-APP).
 
